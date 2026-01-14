@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Fourier Decomposition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎵 Audio Fourier Decomposition</h1>
+            <p class="subtitle">Analyze and decompose audio into frequency components</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Parameters Section -->
+            <section class="parameters-section" id="parametersSection">
+                <h2>Fourier Transform Parameters</h2>
+                <div class="parameters-grid" id="parametersGrid"></div>
+            </section>
+
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-content">
+                        <p class="upload-icon">📁</p>
+                        <p class="upload-text">Drop audio file here or click to upload</p>
+                        <p class="upload-hint">Supported: WAV, MP3, FLAC, OGG, M4A, AIFF</p>
+                    </div>
+                    <input type="file" id="audioFile" class="file-input" accept="audio/*">
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="loading-container" id="loadingContainer" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing audio...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+            <!-- Original Audio Section -->
+            <section class="audio-section" id="originalSection" style="display: none;">
+                <h2>Original Audio</h2>
+                <div class="audio-info" id="audioInfo"></div>
+                <div class="audio-player">
+                    <audio id="originalAudio" controls>
+                        <source src="" type="audio/wav">
+                    </audio>
+                </div>
+            </section>
+
+            <!-- Components Section -->
+            <section class="components-section" id="componentsSection" style="display: none;">
+                <h2>Frequency Components</h2>
+                <div class="components-grid" id="componentsGrid"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Audio Fourier Decomposition Tool | Built with Flask and Chart.js</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
