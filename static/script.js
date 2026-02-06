@@ -320,6 +320,7 @@ function playComponent(componentName) {
                 button.disabled = false;
                 button.textContent = '▶ Play';
                 currentAudioElement = null;
+                URL.revokeObjectURL(url);
             };
             
             audio.onerror = () => {
@@ -327,6 +328,7 @@ function playComponent(componentName) {
                 button.disabled = false;
                 button.textContent = '▶ Play';
                 currentAudioElement = null;
+                URL.revokeObjectURL(url);
             };
             
             audio.play();
